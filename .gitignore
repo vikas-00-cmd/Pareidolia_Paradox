@@ -1,0 +1,16 @@
+# Model weights & working artifacts (auto-downloaded via gdown at runtime)
+working/
+*.pt
+*.pth
+*.zip
+
+# Local datasets
+Train/
+Test/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
