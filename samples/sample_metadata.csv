@@ -1,0 +1,9 @@
+image_id,sun_azimuth_angle,split,label
+train_00001.png,77.69,Train,1
+train_00005.png,109.42,Train,0
+train_00006.png,303.84,Train,0
+train_00008.png,356.73,Train,1
+eval_00001.png,233.43,Test,
+eval_00002.png,166.54,Test,
+eval_00004.png,109.42,Test,
+eval_00008.png,133.66,Test,

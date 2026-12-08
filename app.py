@@ -148,6 +148,11 @@ def predict_single(
 
 def load_local_metadata() -> dict[str, tuple[pd.DataFrame, Path]]:
     datasets = {}
+    sample_csv = APP_DIR / "samples" / "sample_metadata.csv"
+    sample_dir = APP_DIR / "samples"
+    if sample_csv.exists() and sample_dir.exists():
+        datasets["Bundled Sample Dataset"] = (pd.read_csv(sample_csv), sample_dir)
+
     test_csv = APP_DIR / "Test" / "test_metadata.csv"
     test_dir = APP_DIR / "Test" / "eval_images" / "eval_images"
     if test_csv.exists() and test_dir.exists():
@@ -174,7 +179,20 @@ def main():
         "(Distinguishing Craters / Depth from Mounds / Rise)"
     )
 
+    local_datasets = load_local_metadata()
+
     with st.sidebar:
+        st.header("Data source")
+        use_sample = st.toggle(
+            "Use bundled sample dataset",
+            value=bool(local_datasets),
+            disabled=not bool(local_datasets),
+            help="Use built-in lunar sample images so the app works immediately without uploading a file.",
+        )
+        if not use_sample:
+            st.caption("Upload a lunar surface image (PNG/JPG) and enter its Sun Azimuth Angle.")
+
+        st.divider()
         st.header("⚙️ Model & Settings")
         threshold = st.slider(
             "Decision Threshold (Rise ≥ Threshold)",
@@ -202,17 +220,12 @@ def main():
             "3. Center-crop `180×180` & resize to `224×224`"
         )
 
-    local_datasets = load_local_metadata()
-    modes = ["Sample from Local Dataset", "Upload Image"] if local_datasets else ["Upload Image"]
-
-    mode = st.radio("Input Source", modes, horizontal=True)
-
     img_gray = None
     angle = 180.0
     true_label = None
     image_name = "Uploaded Image"
 
-    if mode == "Upload Image":
+    if not use_sample:
         col_u1, col_u2 = st.columns([2, 1])
         with col_u1:
             uploaded = st.file_uploader(
@@ -248,7 +261,7 @@ def main():
         row = df.loc[df["image_id"] == selected_id].iloc[0]
         image_name = str(row["image_id"])
         angle = float(row["sun_azimuth_angle"])
-        if "label" in row:
+        if "label" in row and pd.notna(row["label"]):
             true_label = int(row["label"])
 
         with col_s2:
