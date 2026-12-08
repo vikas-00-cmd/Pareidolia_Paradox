@@ -98,7 +98,13 @@ class LunarClassifier(nn.Module):
         super().__init__()
         self.backbone = timm.create_model(cfg.backbone, pretrained=True, num_classes=0)
         in_features = self.backbone.num_features
-        self.az_mlp = nn.Sequential(nn.Linear(2, 32), nn.ReLU(), nn.Linear(32, 32), nn.ReLU())
+        self.az_mlp = nn.Sequential(
+            nn.Linear(2, 32),
+            nn.ReLU(inplace=True),
+            nn.Dropout(0.1),
+            nn.Linear(32, 32),
+            nn.ReLU(inplace=True),
+        )
         self.head = nn.Sequential(nn.Dropout(0.3), nn.Linear(in_features + 32, 1))
 
     def forward(self, x, az):

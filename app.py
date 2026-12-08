@@ -35,9 +35,10 @@ class LunarClassifier(nn.Module):
         in_features = self.backbone.num_features
         self.az_mlp = nn.Sequential(
             nn.Linear(2, 32),
-            nn.ReLU(),
+            nn.ReLU(inplace=True),
+            nn.Dropout(0.1),
             nn.Linear(32, 32),
-            nn.ReLU(),
+            nn.ReLU(inplace=True),
         )
         self.head = nn.Sequential(nn.Dropout(0.3), nn.Linear(in_features + 32, 1))
 
