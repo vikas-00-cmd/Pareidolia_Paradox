@@ -1,6 +1,8 @@
 # Pareidolia Paradox - Lunar Surface Classification
 
-This repository contains the training and inference code for the Pareidolia Paradox challenge, an image classification task to distinguish between lunar craters (Depth) and mounds (Rise).
+**Live Demo:** [https://pareidoliaparadox.streamlit.app/](https://pareidoliaparadox.streamlit.app/)
+
+This repository contains the training, inference, and Streamlit web application code for the Pareidolia Paradox challenge, an image classification task to distinguish between lunar craters (Depth) and mounds (Rise).
 
 ## Methodology Summary
 **Handling the Topographic Inversion Illusion:**
@@ -36,6 +38,21 @@ Run the inference script to predict on the test set and generate `submission.csv
 ```bash
 python inference.py
 ```
+
+**Streamlit Web App (Local):**
+Launch the interactive web app locally. On first launch, it automatically downloads the 5-fold weights from Google Drive into `working/checkpoints/`.
+```bash
+streamlit run app.py
+```
+- **Use bundled sample dataset** (ON by default): Immediately test the classifier on built-in `samples/` images (or local `Train/` and `Test/` datasets if present).
+- Toggle **Use bundled sample dataset** OFF to upload your own lunar image and enter its `sun_azimuth_angle`.
+
+## Streamlit Cloud Deployment
+1. Push your repository to GitHub (`.gitignore` excludes `Train/`, `Test/`, and `working/` while keeping the lightweight `samples/` folder).
+2. Go to [share.streamlit.io](https://share.streamlit.io/) and click **New app**.
+3. Select your GitHub repository and branch, and set **Main file path** to `app.py`.
+4. Click **Deploy**. Streamlit Cloud installs `requirements.txt` and `app.py` automatically fetches the 5-fold `.pt` weights from Google Drive via `gdown` on startup.
+5. Live app: [https://pareidoliaparadox.streamlit.app/](https://pareidoliaparadox.streamlit.app/)
 
 ## Model Weights
 The pre-trained weights for the 5-fold ensemble can be downloaded here:
